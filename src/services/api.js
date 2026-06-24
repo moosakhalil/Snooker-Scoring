@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const api = axios.create({ baseURL: '/api' });
+// Dev: Vite proxies "/api" to the backend (see vite.config.js).
+// Prod: set VITE_API_URL to the deployed backend base, e.g. https://your-api.onrender.com/api
+const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || '/api' });
 
 export default api;
 
